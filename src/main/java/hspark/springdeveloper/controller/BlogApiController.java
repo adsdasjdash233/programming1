@@ -20,11 +20,12 @@ public class BlogApiController {
     private final BlogService blogService;
 
     @PostMapping("/api/articles")
-    public ResponseEntity<Article> addArticle(@RequestBody ArticleCreationRequest articleCreationRequest) {
+    public ResponseEntity<ArticleResponse> addArticle(@RequestBody ArticleCreationRequest request) {
         // 서비스에게 블로그 글 등록을 의뢰.
-        Article savedArticle = blogService.save(articleCreationRequest);
+        Article savedArticle = blogService.save(request);
         // 성공했다면 ResponseEntity 객체를 반환
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedArticle);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(new ArticleResponse(savedArticle));
     }
 
     @GetMapping({"/api/articles", "/api/article"})
@@ -58,8 +59,8 @@ public class BlogApiController {
     @PutMapping("/api/articles/{id}")
     public ResponseEntity<ArticleResponse> updateArticle(@PathVariable long id, @RequestBody UpdateArticleRequest request) {
         Article article = blogService.updateArticle(id, request);
-        ArticleResponse ArticleResponse = new ArticleResponse(article);
-        return ResponseEntity.ok().body(ArticleResponse);
+        ArticleResponse articleResponse = new ArticleResponse(article);
+        return ResponseEntity.ok().body(articleResponse);
     }
 
 }
