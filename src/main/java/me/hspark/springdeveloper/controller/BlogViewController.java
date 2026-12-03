@@ -1,11 +1,10 @@
-package hspark.springdeveloper.controller;
+package me.hspark.springdeveloper.controller;
 
-import hspark.springdeveloper.dao.Article;
-import hspark.springdeveloper.dto.ArticleListViewResponse;
-import hspark.springdeveloper.dto.ArticleViewResponse;
-import hspark.springdeveloper.service.BlogService;
 import lombok.RequiredArgsConstructor;
-
+import me.hspark.springdeveloper.dao.Article;
+import me.hspark.springdeveloper.dto.ArticleListViewResponse;
+import me.hspark.springdeveloper.dto.ArticleViewResponse;
+import me.hspark.springdeveloper.service.BlogService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +16,9 @@ import java.util.List;
 @RequiredArgsConstructor
 @Controller
 public class BlogViewController {
+
     private final BlogService blogService;
+
     @GetMapping("/articles")
     public String getArticles(Model model) {
         List<ArticleListViewResponse> articles = blogService.findAll().stream()
@@ -33,7 +34,7 @@ public class BlogViewController {
     public String getArticle(@PathVariable Long id, Model model) {
         Article article = blogService.findById(id);
         model.addAttribute("article", new ArticleViewResponse(article));
-        return "article";
+        return "article"; // 실제 템플릿 파일명(article.html 또는 articleView.html)에 맞춰 확인
     }
 
     @GetMapping("/new-article")

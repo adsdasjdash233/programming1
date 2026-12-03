@@ -1,6 +1,6 @@
-package hspark.springdeveloper.dto;
+package me.hspark.springdeveloper.dto;
 
-import hspark.springdeveloper.dao.Article;
+import me.hspark.springdeveloper.dao.Article;
 import lombok.Getter;
 
 @Getter

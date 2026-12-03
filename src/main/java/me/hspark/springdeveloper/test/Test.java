@@ -1,6 +1,4 @@
-package hspark.springdeveloper.controller;
-
-import org.junit.jupiter.api.DisplayName;
+package me.hspark.springdeveloper.test;
 
 import java.util.List;
 

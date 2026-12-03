@@ -1,4 +1,4 @@
-package hspark.springdeveloper.controller;
+package me.hspark.springdeveloper.controller;
 
 import lombok.Getter;
 import lombok.Setter;

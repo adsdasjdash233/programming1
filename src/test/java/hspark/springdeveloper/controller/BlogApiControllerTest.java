@@ -1,10 +1,10 @@
 package hspark.springdeveloper.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import hspark.springdeveloper.dao.Article;
-import hspark.springdeveloper.dto.ArticleCreationRequest;
-import hspark.springdeveloper.dto.UpdateArticleRequest;
-import hspark.springdeveloper.repository.BlogRepository;
+import me.hspark.springdeveloper.dao.Article;
+import me.hspark.springdeveloper.dto.ArticleCreationRequest;
+import me.hspark.springdeveloper.dto.ArticleUpdateRequest;
+import me.hspark.springdeveloper.repository.BlogRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -124,7 +124,7 @@ class BlogApiControllerTest {
                 .build());
         final String newTitle = "new title";
         final String newContent = "new content";
-        UpdateArticleRequest request = new UpdateArticleRequest(newTitle,
+        ArticleUpdateRequest request = new ArticleUpdateRequest(newTitle,
                 newContent);
 
         // when

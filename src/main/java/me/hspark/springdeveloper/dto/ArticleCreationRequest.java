@@ -1,10 +1,10 @@
-package hspark.springdeveloper.dto;
+package me.hspark.springdeveloper.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor; // 기본 생성자 추가
 
-import hspark.springdeveloper.dao.Article;
+import me.hspark.springdeveloper.dao.Article;
 
 @Getter
 @NoArgsConstructor // @RequestBody 매핑을 위해 추가

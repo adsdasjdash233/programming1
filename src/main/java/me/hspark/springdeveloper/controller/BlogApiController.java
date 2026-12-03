@@ -1,16 +1,15 @@
-package hspark.springdeveloper.controller;
+package me.hspark.springdeveloper.controller;
 
-import hspark.springdeveloper.dao.Article;
-import hspark.springdeveloper.dto.ArticleCreationRequest;
-import hspark.springdeveloper.dto.ArticleResponse;
-import hspark.springdeveloper.dto.UpdateArticleRequest;
-import hspark.springdeveloper.service.BlogService;
+import me.hspark.springdeveloper.dao.Article;
+import me.hspark.springdeveloper.dto.ArticleCreationRequest;
+import me.hspark.springdeveloper.dto.ArticleResponse;
+import me.hspark.springdeveloper.dto.ArticleUpdateRequest;
+import me.hspark.springdeveloper.service.BlogService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -57,7 +56,7 @@ public class BlogApiController {
     }
 
     @PutMapping("/api/articles/{id}")
-    public ResponseEntity<ArticleResponse> updateArticle(@PathVariable long id, @RequestBody UpdateArticleRequest request) {
+    public ResponseEntity<ArticleResponse> updateArticle(@PathVariable long id, @RequestBody ArticleUpdateRequest request) {
         Article article = blogService.updateArticle(id, request);
         ArticleResponse articleResponse = new ArticleResponse(article);
         return ResponseEntity.ok().body(articleResponse);
